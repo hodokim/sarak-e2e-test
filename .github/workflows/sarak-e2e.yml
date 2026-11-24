@@ -2,6 +2,11 @@ name: Sarak full E2E
 
 on:
   workflow_dispatch:
+    inputs:
+      cases:
+        description: 'Optional test IDs separated by | for a focused rerun'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -18,6 +23,7 @@ jobs:
       SARAK_TEST_ACCOUNT: bahakk
       SARAK_FULL_REPORT: playwright-report/cloud-full
       PLAYWRIGHT_HTML_OPEN: never
+      SARAK_CASES: ${{ inputs.cases }}
       PLAYWRIGHT_JSON_OUTPUT_FILE: playwright-report/cloud-result.json
     steps:
       - uses: actions/checkout@v4
@@ -33,10 +39,20 @@ jobs:
           SARAK_LOGIN_PASSWORD: ${{ secrets.SARAK_LOGIN_PASSWORD }}
           SARAK_SAVE_CLOUD_SESSION: '1'
         run: node scripts/check-cloud-login.mjs
-      - name: Run all 39 Playwright checks
+      - name: Run Playwright checks
         env:
           SARAK_CLOUD_LOGIN_VERIFIED: '1'
-        run: npm run test:scheduled -- --reporter=list,html,json
+          SARAK_CASES: ${{ inputs.cases }}
+        run: |
+          args=(--reporter=list,html,json)
+          if [[ -n "$SARAK_CASES" ]]; then
+            if ! [[ "$SARAK_CASES" =~ ^[A-Z]+-[0-9]+(\|[A-Z]+-[0-9]+)*$ ]]; then
+              echo 'Use test IDs separated by |.'
+              exit 1
+            fi
+            args+=(--grep "$SARAK_CASES")
+          fi
+          npm run test:scheduled -- "${args[@]}"
       - name: Remove session
         if: always()
         run: rm -f playwright/.auth/member.json
@@ -52,7 +68,8 @@ jobs:
             const report = JSON.parse(readFileSync(path, 'utf8'));
             const stats = report.stats;
             rows.push(`통과 ${stats.expected}건 · 실패 ${stats.unexpected}건 · 건너뜀 ${stats.skipped}건 · 재시도 통과 ${stats.flaky}건`);
-            const checks = ['NOTE-04','NOTE-06','NOTE-10','NOTE-11','MY-09','MY-10','CLUB-07'];
+            const selected = process.env.SARAK_CASES?.split('|');
+            const checks = ['NOTE-04','NOTE-06','NOTE-10','NOTE-11','MY-09','MY-10','CLUB-07'].filter(id => !selected?.[0] || selected.includes(id));
             const verified = new Set();
             function walk(suite) {
               for (const spec of suite.specs ?? []) {
