@@ -1,0 +1,24 @@
+{
+  "name": "sarak-smoke-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test --project=public",
+    "login": "npm run test:login-return",
+    "test:login-return": "SARAK_RUN_LOGIN_RETURN=1 PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/login-return playwright test --project=login-return",
+    "test:note-settings": "SARAK_RUN_NOTE_SETTINGS=1 PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/note-settings playwright test --project=note-settings",
+    "test:member": "playwright test --project=member",
+    "test:all": "playwright test",
+    "test:full": "node scripts/run-full.mjs manual",
+    "test:scheduled": "node scripts/run-full.mjs session",
+    "report:full": "playwright show-report playwright-report/full",
+    "test:lifecycle": "SARAK_RUN_LIFECYCLE=1 PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/lifecycle playwright test --project=lifecycle",
+    "test:note-completion": "SARAK_RUN_NOTE_COMPLETION=1 PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/note-completion playwright test --project=note-completion",
+    "test:club-creation": "SARAK_RUN_CLUB_CREATION=1 PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/club-creation playwright test --project=club-creation",
+    "report": "playwright show-report playwright-report/default"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

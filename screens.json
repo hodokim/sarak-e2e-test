@@ -1,0 +1,502 @@
+{
+  "screens": [
+    {
+      "id": "guest-home",
+      "name": "비로그인 홈",
+      "category": "로그인 전",
+      "group": "로그인 전 · 홈",
+      "entry": "서비스 주소 열기",
+      "note": "공개 홈입니다. 상단에 홈·친구·인기 탭과 알림·검색·전체 서비스 버튼, 하단에 주요 서비스 메뉴가 있습니다.",
+      "url": "https://sarak.yes24.com/",
+      "image": "guest-home"
+    },
+    {
+      "id": "guest-menu",
+      "name": "전체 서비스 · 로그인 전",
+      "category": "로그인 전",
+      "group": "로그인 전 · 홈",
+      "entry": "상단 전체 서비스",
+      "note": "모아보기, 이벤트, 공식 계정, 독서노트, 독서모임, 나의 사락을 한곳에서 볼 수 있습니다. 맨 아래 오른쪽의 로그인 버튼으로 예스24 회원 로그인 화면을 엽니다.",
+      "image": "guest-menu"
+    },
+    {
+      "id": "login",
+      "name": "예스24 회원 로그인",
+      "category": "로그인 전",
+      "group": "로그인 전 · 홈",
+      "entry": "전체 서비스 → 로그인",
+      "note": "사락에서 예스24 회원 로그인 화면으로 이동합니다. 지도에 표시된 주소는 로그인 화면의 기본 주소입니다.",
+      "url": "https://m.yes24.com/Momo/Templates/FTLogin.aspx",
+      "image": "login"
+    },
+    {
+      "id": "member-home",
+      "name": "로그인 후 홈",
+      "category": "로그인 후",
+      "group": "로그인 후 · 홈과 상단 메뉴",
+      "entry": "예스24 로그인 완료",
+      "note": "로그인 후 사락 홈으로 돌아옵니다. 주소는 로그인 전과 같고, 알림과 계정별 메뉴에 접근할 수 있습니다. 홈에는 독서 성향과 추천 콘텐츠도 표시됐습니다.",
+      "image": "member-home",
+      "url": "https://sarak.yes24.com/"
+    },
+    {
+      "id": "following",
+      "name": "친구",
+      "category": "로그인 후",
+      "group": "로그인 후 · 홈과 상단 메뉴",
+      "entry": "홈 상단 → 친구",
+      "note": "팔로우 관련 피드와 추천 사용자를 볼 수 있습니다.",
+      "image": "following",
+      "url": "https://sarak.yes24.com/following"
+    },
+    {
+      "id": "popular",
+      "name": "인기",
+      "category": "로그인 후",
+      "group": "로그인 후 · 홈과 상단 메뉴",
+      "entry": "홈 상단 → 인기",
+      "note": "밑줄·리뷰·포스트를 전환할 수 있고, 분야와 정렬을 선택할 수 있습니다.",
+      "image": "popular",
+      "url": "https://sarak.yes24.com/popular"
+    },
+    {
+      "id": "notifications",
+      "name": "알림",
+      "category": "로그인 후",
+      "group": "로그인 후 · 홈과 상단 메뉴",
+      "entry": "상단 종 아이콘",
+      "note": "알림 목록과 설정 버튼이 있습니다. 탐색 당시 새 알림이 없는 상태였습니다.",
+      "image": "notifications",
+      "url": "https://sarak.yes24.com/notification"
+    },
+    {
+      "id": "search",
+      "name": "통합 검색",
+      "category": "로그인 후",
+      "group": "로그인 후 · 홈과 상단 메뉴",
+      "entry": "상단 돋보기",
+      "note": "검색어 입력창, 최근 검색어, 요즘 리뷰 많은 책이 표시됩니다.",
+      "image": "search",
+      "url": "https://sarak.yes24.com/search"
+    },
+    {
+      "id": "member-menu",
+      "name": "전체 서비스 · 로그인 후",
+      "category": "로그인 후",
+      "group": "로그인 후 · 홈과 상단 메뉴",
+      "entry": "상단 전체 서비스",
+      "note": "모아보기, 이벤트, 공식 계정과 독서노트·독서모임·나의 사락 관련 메뉴를 한곳에 모았습니다.",
+      "image": "member-menu"
+    },
+    {
+      "id": "reading-note",
+      "name": "독서노트",
+      "category": "로그인 후",
+      "group": "로그인 후 · 하단 메뉴",
+      "entry": "하단 독서노트",
+      "note": "독서 목표와 캘린더, 읽고있어요·다 읽었어요·읽고싶어요 탭이 있습니다. 주소는 계정별로 달라집니다.",
+      "image": "reading-note"
+    },
+    {
+      "id": "book-club",
+      "name": "독서모임",
+      "category": "로그인 후",
+      "group": "로그인 후 · 하단 메뉴",
+      "entry": "하단 독서모임",
+      "note": "작가모임과 전체 모임, 내 주변 모임을 볼 수 있습니다. 접속 시 이벤트 안내가 표시되기도 했습니다.",
+      "image": "book-club",
+      "url": "https://sarak.yes24.com/book-club"
+    },
+    {
+      "id": "write-menu",
+      "name": "글쓰기 메뉴",
+      "category": "로그인 후",
+      "group": "로그인 후 · 하단 메뉴",
+      "entry": "하단 글쓰기",
+      "note": "같은 화면 위에 리뷰 쓰기, 포스트 쓰기, 리스트 만들기가 열립니다. 캡처는 독서모임에서 연 모습입니다.",
+      "image": "write-menu"
+    },
+    {
+      "id": "my-sarak",
+      "name": "나의 사락",
+      "category": "로그인 후",
+      "group": "로그인 후 · 하단 메뉴",
+      "entry": "하단 나의 사락",
+      "note": "내 프로필과 독서 활동, 리뷰·포스트·리스트 탭을 볼 수 있습니다. 주소는 계정별로 달라집니다.",
+      "image": "my-sarak"
+    },
+    {
+      "id": "note-add",
+      "name": "독서노트에 책 추가",
+      "category": "로그인 후",
+      "entry": "책 추가 +",
+      "note": "책 제목이나 저자 이름으로 검색하고 구매도서와 요즘 인기 도서를 둘러볼 수 있습니다.",
+      "image": "note-add",
+      "url": "https://sarak.yes24.com/reading-note/etc/add-book"
+    },
+    {
+      "id": "note-goal",
+      "name": "독서 목표 설정",
+      "category": "로그인 후",
+      "entry": "설정하기",
+      "note": "올해 읽을 목표 권수를 입력하는 팝업입니다. 완독한 책 보기와 확인 버튼이 있습니다.",
+      "image": "note-goal"
+    },
+    {
+      "id": "note-finished",
+      "name": "다 읽은 책",
+      "category": "로그인 후",
+      "entry": "다 읽었어요",
+      "note": "완독으로 기록한 책과 별점, 독서 기간을 보여 주는 탭입니다.",
+      "image": "note-finished"
+    },
+    {
+      "id": "note-wanted",
+      "name": "읽고 싶은 책",
+      "category": "로그인 후",
+      "entry": "읽고싶어요",
+      "note": "읽고 싶은 책을 모아 보는 탭입니다. 캡처에서는 아직 등록된 책이 없습니다.",
+      "image": "note-wanted"
+    },
+    {
+      "id": "note-filter",
+      "name": "독서노트 필터",
+      "category": "로그인 후",
+      "entry": "필터",
+      "note": "목록의 공개 상태와 도서 분야를 선택하는 패널입니다.",
+      "image": "note-filter"
+    },
+    {
+      "id": "club-all",
+      "name": "전체 모임",
+      "category": "로그인 후",
+      "entry": "전체 모임 · 더보기",
+      "note": "분야, 지역, 정렬을 선택해 독서모임을 둘러보는 목록입니다.",
+      "image": "club-all",
+      "url": "https://sarak.yes24.com/book-club/list/newest"
+    },
+    {
+      "id": "club-books",
+      "name": "모임 중인 도서",
+      "category": "로그인 후",
+      "entry": "모임 중인 도서 · 더보기",
+      "note": "독서모임에서 읽는 책과 해당 모임을 함께 보여 줍니다.",
+      "image": "club-books",
+      "url": "https://sarak.yes24.com/book-club/BookInClub"
+    },
+    {
+      "id": "club-create",
+      "name": "독서모임 개설",
+      "category": "로그인 후",
+      "entry": "모임 +",
+      "note": "모임 이름, 주제, 소개, 인원, 공개 여부를 입력하는 첫 화면입니다.",
+      "image": "club-create",
+      "url": "https://sarak.yes24.com/book-club/etc/make-book-club"
+    },
+    {
+      "id": "my-posts",
+      "name": "포스트",
+      "category": "로그인 후",
+      "entry": "포스트",
+      "note": "나의 사락에서 포스트 목록을 보는 탭입니다.",
+      "image": "my-posts"
+    },
+    {
+      "id": "my-lists",
+      "name": "리스트",
+      "category": "로그인 후",
+      "entry": "리스트",
+      "note": "나의 사락에서 책 리스트를 보는 탭입니다. 캡처는 탭과 정렬 영역까지 담았습니다.",
+      "image": "my-lists"
+    },
+    {
+      "id": "my-followers",
+      "name": "친구 목록 · 팔로워",
+      "category": "로그인 후",
+      "entry": "팔로워",
+      "note": "팔로워와 팔로잉을 전환할 수 있는 친구 목록입니다. 캡처는 팔로워 탭입니다.",
+      "image": "my-followers"
+    },
+    {
+      "id": "my-badges",
+      "name": "배지",
+      "category": "로그인 후",
+      "entry": "배지 개수",
+      "note": "획득한 배지와 아직 획득하지 않은 배지를 볼 수 있습니다.",
+      "image": "my-badges",
+      "url": "https://sarak.yes24.com/my-sarak/Badge"
+    },
+    {
+      "id": "my-stars",
+      "name": "내 별점",
+      "category": "로그인 후",
+      "entry": "내 별점 개수",
+      "note": "별점을 남긴 도서와 점수 분포를 보여 줍니다.",
+      "image": "my-stars"
+    },
+    {
+      "id": "my-settings",
+      "name": "MY",
+      "category": "로그인 후",
+      "entry": "My",
+      "note": "나의 배지, 독서 통계, 방문 통계로 가는 개인 메뉴입니다. 캡처는 상단 영역입니다.",
+      "image": "my-settings-top",
+      "url": "https://sarak.yes24.com/my-sarak/"
+    },
+    {
+      "id": "club-participating",
+      "name": "참여 중인 모임",
+      "category": "로그인 후",
+      "entry": "독서모임 카드의 +",
+      "note": "나의 사락의 독서모임 카드에서 참여 중인 모임 목록을 열 수 있습니다. 캡처에서는 참여 중인 모임이 없습니다.",
+      "image": "club-participating",
+      "url": "https://sarak.yes24.com/book-club/list/participating"
+    },
+    {
+      "id": "club-detail",
+      "name": "독서모임 상세",
+      "category": "로그인 후",
+      "entry": "모임 카드",
+      "note": "전체 모임 목록에서 모임 카드를 누르면 상세 화면을 열 수 있습니다. 아래는 ‘이웃과 함께하는 쉼표독서’의 예시 캡처입니다.",
+      "image": "club-detail",
+      "linkTo": "club-all",
+      "linkLabel": "전체 모임 목록 열기",
+      "testIds": ["CLUB-03", "CLUB-04"]
+    }
+  ],
+  "edges": [
+    {
+      "from": "guest-home",
+      "to": "guest-menu",
+      "label": "상단 전체 서비스"
+    },
+    {
+      "from": "guest-menu",
+      "to": "login",
+      "label": "로그인"
+    },
+    {
+      "from": "login",
+      "to": "member-home",
+      "label": "예스24 로그인 완료"
+    },
+    {
+      "from": "member-home",
+      "to": "following",
+      "label": "상단 친구"
+    },
+    {
+      "from": "member-home",
+      "to": "popular",
+      "label": "상단 인기"
+    },
+    {
+      "from": "following",
+      "to": "popular",
+      "label": "상단 인기"
+    },
+    {
+      "from": "popular",
+      "to": "notifications",
+      "label": "상단 알림"
+    },
+    {
+      "from": "member-home",
+      "to": "search",
+      "label": "상단 검색"
+    },
+    {
+      "from": "member-home",
+      "to": "member-menu",
+      "label": "상단 전체 서비스"
+    },
+    {
+      "from": "my-sarak",
+      "to": "member-menu",
+      "label": "상단 전체 서비스"
+    },
+    {
+      "from": "member-home",
+      "to": "reading-note",
+      "label": "하단 독서노트"
+    },
+    {
+      "from": "popular",
+      "to": "reading-note",
+      "label": "하단 독서노트"
+    },
+    {
+      "from": "member-home",
+      "to": "book-club",
+      "label": "하단 독서모임"
+    },
+    {
+      "from": "book-club",
+      "to": "write-menu",
+      "label": "하단 글쓰기"
+    },
+    {
+      "from": "book-club",
+      "to": "my-sarak",
+      "label": "하단 나의 사락"
+    },
+    {
+      "from": "member-home",
+      "to": "notifications",
+      "label": "상단 알림"
+    },
+    {
+      "from": "member-home",
+      "to": "write-menu",
+      "label": "하단 글쓰기"
+    },
+    {
+      "from": "member-home",
+      "to": "my-sarak",
+      "label": "하단 나의 사락"
+    },
+    {
+      "to": "note-add",
+      "label": "책 추가 +",
+      "from": "reading-note"
+    },
+    {
+      "to": "note-goal",
+      "label": "설정하기",
+      "from": "reading-note"
+    },
+    {
+      "to": "note-finished",
+      "label": "다 읽었어요",
+      "from": "reading-note"
+    },
+    {
+      "to": "note-wanted",
+      "label": "읽고싶어요",
+      "from": "reading-note"
+    },
+    {
+      "to": "note-filter",
+      "label": "필터",
+      "from": "reading-note"
+    },
+    {
+      "to": "club-all",
+      "label": "전체 모임 · 더보기",
+      "from": "book-club"
+    },
+    {
+      "to": "club-books",
+      "label": "모임 중인 도서 · 더보기",
+      "from": "book-club"
+    },
+    {
+      "to": "club-create",
+      "label": "모임 +",
+      "from": "book-club"
+    },
+    {
+      "to": "my-posts",
+      "label": "포스트",
+      "from": "my-sarak"
+    },
+    {
+      "to": "my-lists",
+      "label": "리스트",
+      "from": "my-sarak"
+    },
+    {
+      "to": "my-followers",
+      "label": "팔로워",
+      "from": "my-sarak"
+    },
+    {
+      "to": "my-badges",
+      "label": "배지 개수",
+      "from": "my-sarak"
+    },
+    {
+      "to": "my-stars",
+      "label": "내 별점 개수",
+      "from": "my-sarak"
+    },
+    {
+      "to": "my-settings",
+      "label": "My",
+      "from": "my-sarak"
+    },
+    {
+      "to": "club-participating",
+      "label": "독서모임 카드의 +",
+      "from": "my-sarak"
+    },
+    {
+      "to": "club-detail",
+      "label": "모임 카드",
+      "from": "club-all"
+    }
+  ],
+  "subflows": [
+    {
+      "root": "reading-note",
+      "rows": [
+        [
+          "note-add"
+        ],
+        [
+          "note-goal"
+        ],
+        [
+          "note-finished"
+        ],
+        [
+          "note-wanted"
+        ],
+        [
+          "note-filter"
+        ]
+      ]
+    },
+    {
+      "root": "book-club",
+      "rows": [
+        [
+          "club-all",
+          "club-detail"
+        ],
+        [
+          "club-books"
+        ],
+        [
+          "club-create"
+        ]
+      ]
+    },
+    {
+      "root": "my-sarak",
+      "rows": [
+        [
+          "my-posts"
+        ],
+        [
+          "my-lists"
+        ],
+        [
+          "my-followers"
+        ],
+        [
+          "my-badges"
+        ],
+        [
+          "my-stars"
+        ],
+        [
+          "my-settings"
+        ],
+        [
+          "club-participating"
+        ]
+      ]
+    }
+  ]
+}
