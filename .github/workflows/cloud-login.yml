@@ -1,0 +1,30 @@
+name: Sarak cloud login check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  login-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out tests
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chrome
+        run: npx playwright install --with-deps chrome
+      - name: Check YES24 login and Sarak home return
+        env:
+          SARAK_LOGIN_ID: ${{ secrets.SARAK_LOGIN_ID }}
+          SARAK_LOGIN_PASSWORD: ${{ secrets.SARAK_LOGIN_PASSWORD }}
+          SARAK_TEST_ACCOUNT: bahakk
+        run: node scripts/check-cloud-login.mjs
