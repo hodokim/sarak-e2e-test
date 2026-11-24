@@ -1,0 +1,78 @@
+name: Sarak full E2E
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sarak-e2e-bahakk
+  cancel-in-progress: false
+
+jobs:
+  full-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SARAK_TEST_ACCOUNT: bahakk
+      SARAK_FULL_REPORT: playwright-report/cloud-full
+      PLAYWRIGHT_HTML_OPEN: never
+      PLAYWRIGHT_JSON_OUTPUT_FILE: playwright-report/cloud-result.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome
+      - name: Log in and verify Sarak account
+        env:
+          SARAK_LOGIN_ID: ${{ secrets.SARAK_LOGIN_ID }}
+          SARAK_LOGIN_PASSWORD: ${{ secrets.SARAK_LOGIN_PASSWORD }}
+          SARAK_SAVE_CLOUD_SESSION: '1'
+        run: node scripts/check-cloud-login.mjs
+      - name: Run all 39 Playwright checks
+        env:
+          SARAK_CLOUD_LOGIN_VERIFIED: '1'
+        run: npm run test:scheduled -- --reporter=list,html,json
+      - name: Remove session
+        if: always()
+        run: rm -f playwright/.auth/member.json
+      - name: Write run summary
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync, appendFileSync, existsSync } from 'node:fs';
+          const path = process.env.PLAYWRIGHT_JSON_OUTPUT_FILE;
+          const rows = ['## 사락 E2E 실행 결과'];
+          if (!existsSync(path)) rows.push('로그인 또는 실행 준비 단계에서 중단됐습니다. 위 단계 로그에서 원인을 확인하세요.');
+          else {
+            const report = JSON.parse(readFileSync(path, 'utf8'));
+            const stats = report.stats;
+            rows.push(`통과 ${stats.expected}건 · 실패 ${stats.unexpected}건 · 건너뜀 ${stats.skipped}건 · 재시도 통과 ${stats.flaky}건`);
+            const checks = ['NOTE-04','NOTE-06','NOTE-10','NOTE-11','MY-09','MY-10','CLUB-07'];
+            const verified = new Set();
+            function walk(suite) {
+              for (const spec of suite.specs ?? []) {
+                const id = spec.title.split(' ')[0];
+                if (checks.includes(id) && spec.tests.some(test => test.status === 'expected' && test.results.at(-1)?.status === 'passed')) verified.add(id);
+              }
+              for (const child of suite.suites ?? []) walk(child);
+            }
+            for (const suite of report.suites ?? []) walk(suite);
+            rows.push(`임시 데이터 삭제 또는 원래 값 복구 확인 ${verified.size}/${checks.length}건`);
+            const pending = checks.filter(id => !verified.has(id));
+            if (pending.length) rows.push('정리 확인 미완료 · ' + pending.join(', '));
+          }
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, rows.join('\n\n') + '\n');
+          JS
+      - name: Upload consolidated HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sarak-playwright-report
+          path: playwright-report/cloud-full/
+          if-no-files-found: ignore
+          retention-days: 14
