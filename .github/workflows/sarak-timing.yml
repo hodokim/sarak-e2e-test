@@ -2,6 +2,14 @@ name: Sarak navigation timing
 
 on:
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Measurement scope
+        type: choice
+        default: navigation
+        options:
+          - navigation
+          - home
 
 permissions:
   contents: read
@@ -26,6 +34,7 @@ jobs:
           SARAK_SAVE_CLOUD_SESSION: '1'
         run: node scripts/check-cloud-login.mjs
       - name: Record navigation timing samples
+        if: inputs.scope == 'navigation'
         env:
           SARAK_TEST_ACCOUNT: bahakk
         run: |
@@ -36,6 +45,23 @@ jobs:
             grep '^SARAK_TIMING' sarak-timing.log
             printf '```\n'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Record home resource timing samples
+        if: inputs.scope == 'home'
+        env:
+          SARAK_TEST_ACCOUNT: bahakk
+        run: |
+          set -o pipefail
+          node scripts/measure-home-loading.mjs | tee sarak-home-timing.log
+      - name: Publish home resource timing samples
+        if: always() && inputs.scope == 'home'
+        run: |
+          if [[ -s sarak-home-timing.log ]]; then
+            {
+              printf '## Sarak home timing (ms from navigation start)\n\n```json\n'
+              cat sarak-home-timing.log
+              printf '```\n'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Remove login state
         if: always()
         run: rm -f playwright/.auth/member.json
