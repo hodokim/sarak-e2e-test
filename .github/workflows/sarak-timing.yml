@@ -1,0 +1,41 @@
+name: Sarak navigation timing
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  timing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome
+      - name: Verify login and prepare session
+        env:
+          SARAK_LOGIN_ID: ${{ secrets.SARAK_LOGIN_ID }}
+          SARAK_LOGIN_PASSWORD: ${{ secrets.SARAK_LOGIN_PASSWORD }}
+          SARAK_TEST_ACCOUNT: bahakk
+          SARAK_SAVE_CLOUD_SESSION: '1'
+        run: node scripts/check-cloud-login.mjs
+      - name: Record navigation timing samples
+        env:
+          SARAK_TEST_ACCOUNT: bahakk
+        run: |
+          set -o pipefail
+          node scripts/measure-navigation.mjs | tee sarak-timing.log
+          {
+            printf '## Sarak timing (ms)\n\n```json\n'
+            grep '^SARAK_TIMING' sarak-timing.log
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove login state
+        if: always()
+        run: rm -f playwright/.auth/member.json
