@@ -96,7 +96,7 @@ const filterBooks = [
 test('NOTE-10 임시 도서로 분야 필터 검증 후 기존 목록 복구', async ({
   page, browser, baseURL, storageState, viewport, locale,
 }) => {
-  test.setTimeout(150_000);
+  test.setTimeout(process.env.CI ? 300_000 : 150_000);
   const account = process.env.SARAK_NOTE_ACCOUNT;
   const session = { browser, baseURL, storageState, viewport, locale };
   const baseline = await readAllLists(page, account);

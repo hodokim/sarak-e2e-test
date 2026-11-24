@@ -109,9 +109,11 @@ export async function verifyPostTab(page) {
   const empty = section.getByRole('heading', { name: '포스트를 자유롭게 작성해보세요', exact: true });
   const entries = section.getByText('최근 업데이트 순', { exact: true });
   const count = section.getByRole('button', { name: /^전체 \([1-9][\d,]*\)$/ });
-  const cards = section.locator('.blog.article.post > li').filter({ visible: true });
+  const cards = section.locator('.blog.article.post > li')
+    .filter({ has: page.locator('a.articleCont strong.h5') })
+    .filter({ visible: true });
   await expect(empty.or(entries).or(count).or(cards.first()).filter({ visible: true }).first()).toBeVisible();
-  if (await empty.isVisible() && !(await count.isVisible())) {
+  if (await empty.isVisible() && !(await count.isVisible()) && !(await cards.first().isVisible())) {
     await expect(empty).toBeVisible();
     await expect(cards).toHaveCount(0);
     return '포스트 없음 · 빈 상태 안내';

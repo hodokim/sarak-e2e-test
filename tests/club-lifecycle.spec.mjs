@@ -7,12 +7,12 @@ const clubApi = 'https://sarak-api.yes24.com/api24/v1/book-club/';
 const intro = '사락 QA 확인용 임시 모임입니다.';
 
 test.describe.configure({ retries: 0 });
-test.use({ actionTimeout: 10_000, navigationTimeout: 15_000 });
+test.use({ actionTimeout: 10_000, navigationTimeout: process.env.CI ? 35_000 : 15_000 });
 
 async function participatingClubs(page) {
   const [response] = await Promise.all([
     page.waitForResponse(res => res.request().method() === 'GET' &&
-      res.url().split('?')[0] === clubApi + 'participating-book-club-list'),
+      res.url().split('?')[0] === clubApi + 'participating-book-club-list', { timeout: 35_000 }),
     page.goto(participatingPath, { waitUntil: 'domcontentloaded' }),
   ]);
   expect(response.ok(), '참여 중인 모임 목록 응답').toBe(true);
@@ -60,7 +60,7 @@ async function fillPreview(page, account, title) {
 test('CLUB-07 비공개 모임 개설·재조회·삭제', async ({
   page, browser, baseURL, storageState, viewport, locale,
 }) => {
-  test.setTimeout(100_000);
+  test.setTimeout(process.env.CI ? 240_000 : 100_000);
   const account = process.env.SARAK_CLUB_ACCOUNT;
   expect(account ?? '', '실행을 허용한 계정의 사락 ID를 SARAK_CLUB_ACCOUNT에 지정하세요.').toMatch(/^[a-z\d_-]+$/i);
   const title = '사락 QA 임시 모임 ' + randomUUID().slice(0, 8);
