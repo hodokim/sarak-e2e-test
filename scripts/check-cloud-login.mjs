@@ -1,4 +1,7 @@
 import { chromium, expect } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
+import { memberState } from '../playwright.config.mjs';
 
 const id = process.env.SARAK_LOGIN_ID;
 const password = process.env.SARAK_LOGIN_PASSWORD;
@@ -41,6 +44,11 @@ try {
   const readingNote = page.getByRole('navigation').getByRole('link', { name: '독서노트', exact: true });
   await expect(readingNote).toHaveAttribute('href', '/reading-note/' + account, { timeout: 20_000 });
   await expect(page).toHaveURL(home + '/');
+  if (process.env.SARAK_SAVE_CLOUD_SESSION === '1') {
+    stage = '검증한 회원 세션 저장';
+    await mkdir(dirname(memberState), { recursive: true, mode: 0o700 });
+    await writeFile(memberState, JSON.stringify(await page.context().storageState()), { mode: 0o600 });
+  }
   console.log('COM-03 통과 · 예스24 로그인 후 사락 홈 복귀 및 회원 메뉴 확인');
 } catch {
   // Playwright's raw call log can contain values passed to fill().
