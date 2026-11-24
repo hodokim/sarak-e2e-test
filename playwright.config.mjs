@@ -11,8 +11,8 @@ const dependencies = full ? ['login-return'] : [];
 export default defineConfig({
   testDir: './tests',
   workers: 1,
-  timeout: 30_000,
-  expect: { timeout: 10_000 },
+  timeout: process.env.CI ? 60_000 : 30_000,
+  expect: { timeout: process.env.CI ? 20_000 : 10_000 },
   reporter: [['list'], ['html', { open: 'never', outputFolder: process.env.PLAYWRIGHT_HTML_OUTPUT_DIR ?? 'playwright-report/default' }]],
   use: {
     ...devices['Desktop Chrome'],
