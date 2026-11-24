@@ -8,9 +8,12 @@ test.describe.configure({ retries: 0 });
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 
 const savedSession = process.env.SARAK_FULL_MODE === 'session';
-const title = savedSession
-  ? 'COM-03 저장된 세션으로 사락 홈 접근 확인'
-  : 'COM-03 직접 로그인 후 사락 홈 복귀 및 회원 세션 확인';
+const cloudLogin = savedSession && process.env.SARAK_CLOUD_LOGIN_VERIFIED === '1';
+const title = cloudLogin
+  ? 'COM-03 예스24 자동 로그인 후 사락 회원 세션 확인'
+  : savedSession
+    ? 'COM-03 저장된 세션으로 사락 홈 접근 확인'
+    : 'COM-03 직접 로그인 후 사락 홈 복귀 및 회원 세션 확인';
 
 test(title, async ({ page, context, baseURL }) => {
   test.setTimeout(255_000);
@@ -36,7 +39,9 @@ test(title, async ({ page, context, baseURL }) => {
     .toHaveAttribute('href', account ? '/reading-note/' + account : /^\/reading-note\/.+/, { timeout: 20_000 });
   await expect(page).toHaveURL(url => url.origin === sarak.origin && url.pathname === '/');
   if (savedSession) {
-    test.info().annotations.push({ type: '인증 방식', description: '저장 세션 재사용 · 신규 예스24 로그인 복귀 미실행' });
+    test.info().annotations.push({ type: '인증 방식', description: cloudLogin
+      ? '이번 GitHub Actions 실행에서 검증한 자동 로그인과 홈 복귀 세션'
+      : '저장 세션 재사용 · 신규 예스24 로그인 복귀 미실행' });
     return;
   }
   await mkdir(dirname(memberState), { recursive: true, mode: 0o700 });
